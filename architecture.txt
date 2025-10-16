@@ -1,0 +1,16 @@
+RAW DATA (ERA5, CMIP6, station obs, topo)  -->  Preprocessing & Feature Store
+       |
+       v
+Mean Predictor (UNet / SFNO regressor) ---------------> Regridded "mean" output
+       |                                                   |
+       v                                                   v
+Residual Calculation (obs - mean)  -->  Residual Dataset  --> Diffusion Residual Model (CorrDiff-style U-Net diffusion)
+                                                               |
+                                                               v
+                            Fine-scale stochastic samples (ensemble members)
+                                                               |
+                                                               v
+Postprocessing (conservation checks + physics-correction)
+                                                               |
+                                                               v
+Evaluation, Visualization, API Serving (FastAPI + Docker + MLflow)
